@@ -1,0 +1,11 @@
+<article class="movie-review">
+  <h1>{{ title }}</h1>
+
+  {% if has_description %}
+  <p><strong>Description:</strong> {{ description }}</p>
+  {% endif %} {% if has_rating %}
+  <p><strong>Rating:</strong> {{ rating }}/10</p>
+  {% endif %}
+
+  <section class="movie-body">{{safe (yocaml_body) }}</section>
+</article>

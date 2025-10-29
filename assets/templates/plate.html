@@ -1,0 +1,19 @@
+<article class="plate-recipe">
+  <h1>{{ name }}</h1>
+
+  <section class="plate-ingredients">
+    <h2>Ingredients</h2>
+    <ul>
+      {% for item in ingredients %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="plate-instructions">
+    <h2>Instructions</h2>
+    <p>{{ instructions }}</p>
+  </section>
+
+  <section class="plate-body">{{safe (yocaml_body) }}</section>
+</article>

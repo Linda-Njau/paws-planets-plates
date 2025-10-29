@@ -1,0 +1,22 @@
+<article class="paw-profile">
+  <h1>{{ name }}</h1>
+
+  <img
+    src="/images/{{ name | lower }}.jpg"
+    alt="{{ name }}"
+    class="paw-image"
+  />
+  <ul class="paw-meta">
+    {% if has_age %}
+    <li><strong>Age:</strong> {{ age }}</li>
+    {% endif %} {% if has_breed %}
+    <li><strong>Breed:</strong> {{ breed }}</li>
+    {% endif %}
+  </ul>
+
+  {% if has_description %}
+  <p class="paw-desc">{{ description }}</p>
+  {% endif %}
+
+  <section class="paw-body">{{safe (yocaml_body) }}</section>
+</article>

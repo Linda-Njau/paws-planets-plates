@@ -1,0 +1,17 @@
+<section class="planets-list">
+  <div class="planets-grid">
+    {% for planet in items %}
+    <div class="planet-card">
+      <div class="planet-content">
+        <h2>{{ planet.title }}</h2>
+        {% if planet.description %}
+        <p>{{ planet.description }}</p>
+        {% endif %} {% if planet.rating %}
+        <p><strong>Rating:</strong> {{ planet.rating }}/10</p>
+        {% endif %}
+        <a href="{{ planet.url }}">Read More →</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>

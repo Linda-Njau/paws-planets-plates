@@ -1,0 +1,28 @@
+<section class="paws-list">
+  <div class="paws-grid">
+    {% for paw in items %}
+    <article class="paw-card">
+      <!-- Preview image -->
+      <img
+        src="/images/{{ paw.name | lower }}.jpg"
+        alt="{{ paw.name }}"
+        class="paw-image"
+      />
+
+      <div class="paw-content">
+        <h2>{{ paw.name }}</h2>
+
+        {% if paw.has_age %}
+        <p><strong>Age:</strong> {{ paw.age }}</p>
+        {% endif %} {% if paw.has_breed %}
+        <p><strong>Breed:</strong> {{ paw.breed }}</p>
+        {% endif %} {% if paw.has_description %}
+        <p class="paw-desc">{{ paw.description }}</p>
+        {% endif %}
+
+        <a href="{{ paw.url }}">View Full Profile →</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
