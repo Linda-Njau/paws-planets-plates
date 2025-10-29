@@ -1,0 +1,3 @@
+(library
+ (name model)
+ (libraries yocaml yocaml_yaml))
