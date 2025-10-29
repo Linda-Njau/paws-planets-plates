@@ -1,3 +1,11 @@
 (executable
-  (public_name ppp)
-  (libraries yocaml yocaml_unix))
+ (public_name ppp)
+ (libraries
+  yocaml
+  yocaml_unix
+  yocaml_yaml
+  yocaml_markdown
+  yocaml_jingoo
+  yocaml_syndication
+  model
+  ezjsonm))
