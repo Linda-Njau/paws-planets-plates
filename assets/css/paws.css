@@ -1,0 +1,100 @@
+/* Paw profile image */
+.paw-profile .paw-image {
+  width: 100%;
+  max-width: none; /* remove cap entirely */
+  height: 500px; /* or any fixed height */
+  object-fit: cover;
+  display: block;
+  margin: 1.5rem auto;
+  border-radius: 1rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+/* paw list index */
+
+.paws-list {
+  background: url("/images/paws.jpg") center center / cover no-repeat;
+  color: #111;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.paws-list h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Grid layout for cards */
+.paws-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+
+/* Individual paw card */
+.paw-card {
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  width: 250px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.paw-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Image inside card */
+.paw-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* Content inside card */
+.paw-content {
+  padding: 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.paw-content h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.paw-content p {
+  margin: 0.3rem 0;
+}
+
+.paw-content a {
+  margin-top: 1rem;
+  font-weight: 700;
+  color: #111;
+  text-decoration: none;
+  align-self: flex-start;
+  transition: all 0.3s ease;
+}
+
+.paw-content a:hover {
+  color: #ff3b3f;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .paws-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+}

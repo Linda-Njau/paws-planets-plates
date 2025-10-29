@@ -1,0 +1,93 @@
+/* Style.css */
+:root {
+  --width-screen: min(100rem, 100%);
+  --color-contrast-1: #e2e2e2;
+  --color-contrast-2: #868484;
+}
+
+.icon {
+  --internal-icon-color: var(--color-contrast-2);
+  --internal-icon-size: 2rem;
+  fill: var(--icon-color, var(--internal-icon-color));
+  width: var(--icon-size-w, var(--icon-size, var(--internal-icon-size)));
+  height: var(--icon-size-h, var(--icon-size, var(--internal-icon-size)));
+  display: inline-block;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: sans-serif;
+  color: rgb(25, 23, 23);
+  background-color: var(--color-contrast-1);
+}
+
+body.paws-page {
+  background-image: url("/images/paws.jpg");
+}
+
+body.planets-page {
+  background-image: url("/images/planets.jpg");
+}
+
+main {
+  flex: 1;
+  width: 100%;
+}
+
+header,
+main,
+footer {
+  & > div {
+    width: var(--width-screen);
+    margin: 0 auto;
+    padding: 1rem;
+  }
+}
+
+footer {
+  --icon-color: var(--color-contrast-1);
+  --icon-size: 2rem;
+
+  background-color: var(--color-contrast-2);
+  color: var(--color-contrast-1);
+
+  & > div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+
+    & a {
+      color: var(--color-contrast-1);
+      font-weight: 700;
+      text-decoration: none;
+    }
+  }
+}
+
+article,
+section,
+p {
+  margin: 1rem 0;
+}
+
+.main-nav {
+  display: flex;
+  justify-content: space-around;
+  background-color: #e2e2e2;
+  font-weight: 700;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: #111;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.main-nav a:hover {
+  background-color: #93a6a8;
+  color: inherit;
+  transform: scale(1.05);
+}
