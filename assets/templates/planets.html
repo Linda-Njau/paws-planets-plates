@@ -1,3 +1,13 @@
+<section class="planets-page">
+  <h1>{{ page.title }}</h1>
+  {% if page.description %}
+    <p>{{ page.description }}</p>
+  {% endif %}
+    <div class="page-body">
+      {{safe (yocaml_body) }}
+    </div>
+</section>
+
 <section class="planets-list">
   <div class="planets-grid">
     {% for planet in items %}
@@ -6,7 +16,8 @@
         <h2>{{ planet.title }}</h2>
         {% if planet.description %}
         <p>{{ planet.description }}</p>
-        {% endif %} {% if planet.rating %}
+        {% endif %}
+        {% if planet.rating %}
         <p><strong>Rating:</strong> {{ planet.rating }}/10</p>
         {% endif %}
         <a href="{{ planet.url }}">Read More →</a>
@@ -15,3 +26,4 @@
     {% endfor %}
   </div>
 </section>
+
