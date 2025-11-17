@@ -1,8 +1,10 @@
 open Yocaml
 
+module Item = Planet
+
 type t = { page : Archetype.Page.t; planets : (Path.t * Planet.t) list }
 
-let with_page ~page ~planets = { page; planets }
+let with_page ~page ~items = { page; planets = items }
 
 let normalize { page; planets } =
   let open Data in
