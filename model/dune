@@ -1,3 +1,6 @@
 (library
  (name model)
- (libraries yocaml yocaml_yaml))
+ (libraries yocaml yocaml_yaml)
+ (modules paw planet plate paws planets util model_intf)
+ (modules_without_implementation model_intf))
+
