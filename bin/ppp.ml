@@ -97,13 +97,13 @@ let create_planets = create_document Planet
 let create_plates = create_document Plate
 let create_paws = create_document Paw
 
-let create_planets_index =
+let create_index_page category (module M : Model.Model_intf.S) =
   let compute_link source =
-    let into = Path.abs [ "planets" ] in
+    let into = Path.abs [ category ] in
     source |> Path.move ~into |> Path.change_extension "html"
   in
-  (* Fetch all markdown files under content/planets *)
-  let fetch_planets (module P : Required.DATA_PROVIDER) ?(filter = fun x -> x)
+
+  let fetch_items (module P : Required.DATA_PROVIDER) ?(filter = Fun.id)
       ?(on = `Source) ~where ~compute_link path =
     let open Task in
     Pipeline.fetch ~only:`Files ~where ~on:(`Source)
@@ -111,86 +111,40 @@ let create_planets_index =
         let open Eff in
         let url = compute_link file in
         let+ metadata, _content =
-          Eff.read_file_with_metadata (module P) (module Model.Planet) ~on file
+          Eff.read_file_with_metadata (module P) (module M.Item) ~on file
         in
         (url, metadata))
       path
-    >>| fun planets -> filter planets
+    >>| fun items -> filter items
   in
-  let source = Path.(content / "planets.md") in
+
+  let source = Path.(content / (category ^ ".md")) in
   let index_path =
     source |> Path.move ~into:www |> Path.change_extension "html"
   in
+
   let pipeline =
     let open Task in
     let+ () = track_binary
     and+ templates =
       Yocaml_jingoo.read_templates
-        Path.[ templates / "planets.html"; templates / "layout.html" ]
-    and+ planets =
-      fetch_planets
+        Path.[ templates / (category ^ ".html"); templates / "layout.html" ]
+    and+ items =
+      fetch_items
         (module Yocaml_yaml)
         ~where:is_markdown ~compute_link
-        Path.(content / "planets")
+        Path.(content / category)
     and+ metadata, content =
       Yocaml_yaml.Pipeline.read_file_with_metadata
         (module Archetype.Page)
         source
     in
-    (* Inject list of planets into metadata *)
-    let metadata = Model.Planets.with_page ~page:metadata ~planets in
+    let metadata = M.with_page ~page:metadata ~items in
     content |> Yocaml_markdown.from_string_to_html
-    |> templates (module Model.Planets) ~metadata
+    |> templates (module M) ~metadata
   in
   Action.Static.write_file index_path pipeline
 
-
-let create_paws_index =
-  let compute_link source =
-    let into = Path.abs [ "paws" ] in
-    source |> Path.move ~into |> Path.change_extension "html"
-  in
-  (* Fetch all markdown files under content/paws *)
-  let fetch_paws (module P : Required.DATA_PROVIDER) ?(filter = fun x -> x)
-      ?(on = `Source) ~where ~compute_link path =
-    let open Task in
-    Pipeline.fetch ~only:`Files ~where ~on:(`Source)
-      (fun file ->
-        let open Eff in
-        let url = compute_link file in
-        let+ metadata, _content =
-          Eff.read_file_with_metadata (module P) (module Model.Paw) ~on file
-        in
-        (url, metadata))
-      path
-    >>| fun paws -> filter paws
-  in
-  let source = Path.(content / "paws.md") in
-  let index_path =
-    source |> Path.move ~into:www |> Path.change_extension "html"
-  in
-  let pipeline =
-    let open Task in
-    let+ () = track_binary
-    and+ templates =
-      Yocaml_jingoo.read_templates
-        Path.[ templates / "paws.html"; templates / "layout.html" ]
-    and+ paws =
-      fetch_paws
-        (module Yocaml_yaml)
-        ~where:is_markdown ~compute_link
-        Path.(content / "paws")
-    and+ metadata, content =
-      Yocaml_yaml.Pipeline.read_file_with_metadata
-        (module Archetype.Page)
-        source
-    in
-    (* Inject list of paws into metadata *)
-    let metadata = Model.Paws.with_page ~page:metadata ~paws in
-    content |> Yocaml_markdown.from_string_to_html
-    |> templates (module Model.Paws) ~metadata
-  in
-  Action.Static.write_file index_path pipeline
 
 let create_index =
   let source = Path.(content / "index.md") in
@@ -221,8 +175,8 @@ let program () =
   let open Eff in
   let cache = Path.(www / ".cache") in
   Action.restore_cache cache >>= copy_images >>= create_css
-  >>= create_planets >>= create_plates >>= create_paws >>= create_index
-  >>= create_paws_index   >>= create_planets_index  >>= Action.store_cache cache
+    >>= create_index_page "planets" (module Model.Planets) >>= create_plates >>= create_planets  >>= create_paws >>= create_index
+  >>= create_index_page "paws" (module Model.Paws)  >>= Action.store_cache cache
 
 let () =
   match Sys.argv.(1) with
